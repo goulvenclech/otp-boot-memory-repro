@@ -1,0 +1,38 @@
+
+built-spike-extra-otp-build_trixie-linux_arm64-f8-n20000.txt  # aarch64 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41 otp=30.0-rc0 nproc=6
+boot                                                          s     rss    peak     vm   code glibc_free after_trim
+n=20000 rep=1 boot=big                                      3.5  1342.6  1367.9  441.7  326.6      453.6      968.7
+n=20000 rep=1 boot=big_c500                                 3.4   884.9   892.2  441.7  326.6       44.7      872.4
+n=20000 rep=2 boot=big                                      3.5  1327.5  1356.8  441.7  326.6      453.6      953.6
+n=20000 rep=2 boot=big_c500                                 3.4   875.9   882.8  441.7  326.6       40.6      866.5
+n=20000 rep=3 boot=big                                      3.7  1370.8  1383.3  441.7  326.6      453.6      996.9
+n=20000 rep=3 boot=big_c500                                 3.3   862.3   865.4  441.7  326.6       36.2      852.0
+n=20000 env=MALLOC_ARENA_MAX=1 boot=big                     3.5  1350.0  1364.6  441.8  326.6      452.1      994.1
+n=20000 env=MALLOC_ARENA_MAX=2 boot=big                     3.4  1324.1  1334.8  441.7  326.6      452.2      961.0
+n=20000 env=trim_threshold=131072 boot=big                  3.5  1373.8  1403.5  441.7  326.6      478.8      981.3
+n=20000 env=trim_threshold=131072,mmap_threshold=131072 boot=big  3.4  1344.4  1374.5  441.7  326.6      453.6      973.5
+n=20000 boot=big_c50                                        4.2   849.1   849.7  441.7  326.6       10.7      846.8
+n=20000 boot=big_c100                                       3.8   860.3   861.3  441.6  326.6       22.8      851.1
+n=20000 boot=big_c1000                                      3.3   899.9   913.9  441.7  326.6       68.4      873.1
+n=20000 boot=big_c2000                                      3.1   949.9   973.9  441.7  326.6      114.3      882.8
+n=20000 boot=big_c5000                                      3.1  1070.8  1090.1  441.8  326.6      232.5      901.4
+n=20000 apps=40x500 boot=multi                              3.3   859.4   862.6  418.8  326.6       38.1      848.8
+n=20000 apps=40x500 boot=multi_merged                       4.9  1347.9  1359.0  418.9  326.6      468.1      969.9
+
+built-spike-otp-build_trixie-linux_arm64-f8.txt  # aarch64 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41 otp=30.0-rc0 nproc=6
+boot                                                          s     rss    peak     vm   code glibc_free after_trim
+n=5000 boot=big                                             1.8   388.4   392.0  137.0   90.0      121.3      290.0
+n=5000 boot=big_c500                                        1.8   299.6   304.0  137.0   90.0       40.3      275.5
+n=10000 boot=big                                            2.1   706.7   717.9  238.1  169.9      227.4      521.9
+n=10000 boot=big_c500                                       2.2   492.9   501.6  238.1  169.9       38.6      473.6
+n=20000 boot=big                                            3.2  1339.5  1350.8  431.2  326.6      453.6      963.9
+n=20000 boot=big_c500                                       3.3   889.6   897.0  431.2  326.6       46.2      873.7
+n=40000 boot=big                                            5.7  2597.0  2651.5  851.5  643.3      943.1     1822.2
+n=40000 boot=big_c500                                       5.5  1619.2  1672.9  851.4  643.3       44.5     1614.0
+n=2000 glibc_inuse_mb=3.3 glibc_free_mb=4.4
+n=2000 glibc_inuse_mb=56.1 glibc_free_mb=2.4
+n=2000 glibc_inuse_mb=10.9 glibc_free_mb=47.6
+n=2000 glibc_inuse_mb=10.9 glibc_free_mb=47.6
+n=2000 glibc_inuse_mb=10.9 glibc_free_mb=47.5
+
+[exited with code 0]

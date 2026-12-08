@@ -1,0 +1,16 @@
+/src/lib/kernel/make_test_dir/kernel_test
+Testing make_test_dir.kernel_test.init_SUITE: Starting test, 22 test cases
+Testing make_test_dir.kernel_test.init_SUITE: *** SKIPPED test case 3 of 22 ***
+Testing make_test_dir.kernel_test.init_SUITE: TEST COMPLETE, 21 ok, 0 failed, 1 skipped of 22 test cases
+=cases         22	=case          init_SUITE:init_per_suite
+=result        skipped: "Test case only partially run since it is run in a clearcase view or in a source tree. Need an installed system to complete this test."	=case          init_SUITE:many_restarts
+otp-spike code_SUITE: TEST COMPLETE, 28 ok, 0 failed, 1 skipped of 29 test cases 0
+otp-spike jit_SUITE: TEST COMPLETE, 2 ok, 0 failed, 5 skipped of 7 test cases 0
+otp-spike exception_SUITE: TEST COMPLETE, 16 ok, 0 failed of 16 test cases 0
+otp-spike fun_SUITE: TEST COMPLETE, 18 ok, 0 failed of 18 test cases 0
+otp-master code_SUITE:  2
+otp-master jit_SUITE:  2
+otp-master exception_SUITE:  2
+otp-master fun_SUITE:  2
+
+[exited with code 0]

@@ -1,0 +1,16 @@
+# otp-pr otp=30.0-rc0 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41
+/tmp/multi/multi: 40 apps x 500 modules; primLoads after kernel_load_completed: 43, merged 1 of 20174 modules
+--- rep=1 multi.boot, no -pa:
+Runtime terminating during boot ({load_failed,[m_19499,m_19500,m_19498,m_19492,m_19493,m_19497,m_19496,m_19495,m_19494,m_19491,m_19489,m_19490,m_19488,m_19487,m_19486,m_19485,m_19482,m_19484,m_19480,m_19483,m_19481,m_19479,m_19476,m_19478,m_19473,m_19474,m_194
+boot_s=.318230961
+--- rep=1 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=2162.0 peak_rss_mb=2201.9 vm_total_mb=414.9 vm_code_mb=322.3 glibc_heap_mb=1904.3 glibc_inuse_mb=79.5 glibc_free_mb=1824.8 glibc_mmap_mb=7.0 arena_maps=45 arena_rss_mb=1093.0
+trimmed modules=20225 rss_mb=939.1 peak_rss_mb=2201.9 vm_total_mb=415.9 vm_code_mb=322.3 glibc_heap_mb=1904.2 glibc_inuse_mb=79.5 glibc_free_mb=1824.7 glibc_mmap_mb=7.0 arena_maps=45 arena_rss_mb=124.8
+boot_s=4.970106627
+--- rep=2 multi.boot, no -pa:
+Runtime terminating during boot ({load_failed,[m_19499,m_19500,m_19498,m_19496,m_19497,m_19495,m_19494,m_19491,m_19493,m_19492,m_19488,m_19490,m_19489,m_19486,m_19487,m_19485,m_19479,m_19478,m_19483,m_19484,m_19482,m_19481,m_19475,m_19480,m_19477,m_19474,m_194
+boot_s=.315273399
+--- rep=2 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=2142.8 peak_rss_mb=2187.2 vm_total_mb=414.9 vm_code_mb=322.3 glibc_heap_mb=1904.3 glibc_inuse_mb=79.4 glibc_free_mb=1824.9 glibc_mmap_mb=7.0 arena_maps=48 arena_rss_mb=1185.1
+trimmed modules=20225 rss_mb=931.5 peak_rss_mb=2187.2 vm_total_mb=415.9 vm_code_mb=322.3 glibc_heap_mb=1904.2 glibc_inuse_mb=79.4 glibc_free_mb=1824.7 glibc_mmap_mb=7.0 arena_maps=48 arena_rss_mb=140.3
+boot_s=4.776320273

@@ -1,0 +1,9 @@
+# erlang:29 (29.1.3) arm64, glibc 2.41: probe stage, 2,000 modules prepared in one process then finished, at three module sizes
+# funs=2: glibc in-use 3.6 -> 158.4 MB at prepared, 6.0 after finish (154.9 free, resident; RSS 150.0, 86.7 after malloc_trim); VM code 4.9 -> 15.4 MB
+# funs=8: see erlang_29-linux_arm64-f8.txt stage lines: in-use 198.2 heap at prepared, 187.0 free after finish; VM code 4.9 -> 35.6 MB
+# funs=30: glibc in-use 3.6 -> 557.1 MB at prepared, 29.0 after finish (536.0 free, resident; RSS 645.2, 304.4 after malloc_trim); VM code 4.9 -> 109.6 MB
+# Per prepared module: ~77 KB for ~5 KB of JIT code, ~94 KB for ~15 KB, ~268 KB for ~52 KB
+# PR #11933 emulation (primLoads moved before {progress,modules_loaded}, paths left in place), rel-2500:
+#   no -pa: Runtime terminating during boot ({load_failed,[logger_config,logger_filters,...]})
+#   -pa per ebin, -noinput: booted modules=2717 rss_mb=369.7
+#   -pa per ebin, -noshell: kernel fails at user (nouser); the stock script fails the same way with -pa and -noshell, so this is unrelated

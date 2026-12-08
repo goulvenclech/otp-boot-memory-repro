@@ -1,0 +1,18 @@
+# otp-master otp=30.0-rc0 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41
+/tmp/multi/multi: 40 apps x 500 modules; primLoads after kernel_load_completed: 43, merged 1 of 20183 modules
+--- rep=1 multi.boot, no -pa:
+booted modules=20225 rss_mb=962.3 peak_rss_mb=965.2 vm_total_mb=418.8 vm_code_mb=326.6 glibc_heap_mb=223.2 glibc_inuse_mb=79.4 glibc_free_mb=143.8 glibc_mmap_mb=7.0 arena_maps=24 arena_rss_mb=205.8
+trimmed modules=20225 rss_mb=860.6 peak_rss_mb=965.2 vm_total_mb=420.4 vm_code_mb=326.6 glibc_heap_mb=223.2 glibc_inuse_mb=79.4 glibc_free_mb=143.8 glibc_mmap_mb=7.0 arena_maps=24 arena_rss_mb=108.3
+boot_s=3.349863891
+--- rep=1 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=911.3 peak_rss_mb=919.5 vm_total_mb=428.8 vm_code_mb=326.6 glibc_heap_mb=179.4 glibc_inuse_mb=79.5 glibc_free_mb=99.9 glibc_mmap_mb=7.0 arena_maps=26 arena_rss_mb=166.7
+trimmed modules=20225 rss_mb=843.7 peak_rss_mb=919.5 vm_total_mb=431.4 vm_code_mb=326.6 glibc_heap_mb=179.4 glibc_inuse_mb=79.5 glibc_free_mb=99.9 glibc_mmap_mb=7.0 arena_maps=26 arena_rss_mb=101.9
+boot_s=4.721493206
+--- rep=2 multi.boot, no -pa:
+booted modules=20225 rss_mb=994.4 peak_rss_mb=995.9 vm_total_mb=418.8 vm_code_mb=326.6 glibc_heap_mb=250.8 glibc_inuse_mb=79.4 glibc_free_mb=171.4 glibc_mmap_mb=7.0 arena_maps=25 arena_rss_mb=165.8
+trimmed modules=20225 rss_mb=868.5 peak_rss_mb=995.9 vm_total_mb=419.6 vm_code_mb=326.6 glibc_heap_mb=250.8 glibc_inuse_mb=79.4 glibc_free_mb=171.3 glibc_mmap_mb=7.0 arena_maps=26 arena_rss_mb=103.9
+boot_s=3.276785020
+--- rep=2 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=909.8 peak_rss_mb=918.6 vm_total_mb=428.8 vm_code_mb=326.6 glibc_heap_mb=180.1 glibc_inuse_mb=79.5 glibc_free_mb=100.7 glibc_mmap_mb=7.0 arena_maps=24 arena_rss_mb=149.8
+trimmed modules=20225 rss_mb=841.7 peak_rss_mb=918.6 vm_total_mb=429.8 vm_code_mb=326.6 glibc_heap_mb=180.1 glibc_inuse_mb=79.5 glibc_free_mb=100.7 glibc_mmap_mb=7.0 arena_maps=24 arena_rss_mb=94.7
+boot_s=4.661851161

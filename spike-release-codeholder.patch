@@ -1,0 +1,226 @@
+diff --git a/erts/emulator/beam/jit/arm/beam_asm.hpp b/erts/emulator/beam/jit/arm/beam_asm.hpp
+index c9fbedd4db..0cc0a9aa1b 100644
+--- a/erts/emulator/beam/jit/arm/beam_asm.hpp
++++ b/erts/emulator/beam/jit/arm/beam_asm.hpp
+@@ -1234,10 +1234,22 @@ public:
+     void embed_vararg_rodata(const Span<const ArgVal> &args, a64::Gp reg);
+ 
+     unsigned getCodeSize() {
++        if (emitted.released) {
++            return emitted.code_size;
++        }
++
+         ASSERT(code.has_base_address());
+         return code.code_size();
+     }
+ 
++    /* Called at the end of preparation: frees what codegen needed and
++     * finish_loading does not. */
++    void releaseCodegenState() {
++        LiteralMap().swap(literals);
++        std::vector<struct patch>().swap(strings);
++        releaseCodeHolder();
++    }
++
+     void copyCodeHeader(BeamCodeHeader *hdr);
+     BeamCodeHeader *getCodeHeader(void);
+     const ErtsCodeInfo *getOnLoad(void);
+diff --git a/erts/emulator/beam/jit/asm_load.c b/erts/emulator/beam/jit/asm_load.c
+index 658d620d76..089dd6bc31 100644
+--- a/erts/emulator/beam/jit/asm_load.c
++++ b/erts/emulator/beam/jit/asm_load.c
+@@ -1124,6 +1124,7 @@ int beam_load_finish_emit(LoaderState *stp) {
+     /* Build private metadata before taking code loading permission.
+      * Publication stays in finalization, after the last code patches. */
+     beamasm_prepare_metadata(stp->ba, stp->code_hdr);
++    beamasm_release_codegen_state(stp->ba);
+ 
+     ret = 1;
+ load_error:
+diff --git a/erts/emulator/beam/jit/beam_asm.h b/erts/emulator/beam/jit/beam_asm.h
+index b031c3b8aa..85dccc69c3 100644
+--- a/erts/emulator/beam/jit/beam_asm.h
++++ b/erts/emulator/beam/jit/beam_asm.h
+@@ -65,6 +65,7 @@ void beamasm_codegen(void *ba,
+                      BeamCodeHeader **out_rw_hdr);
+ void beamasm_prepare_metadata(void *ba, const BeamCodeHeader *header);
+ void *beamasm_register_metadata(void *ba, const BeamCodeHeader *header);
++void beamasm_release_codegen_state(void *ba);
+ void beamasm_unregister_metadata(void *handle);
+ void beamasm_purge_module(const void *executable_region,
+                           void *writable_region,
+diff --git a/erts/emulator/beam/jit/beam_jit_common.cpp b/erts/emulator/beam/jit/beam_jit_common.cpp
+index 21018e4952..d0fcb9aef3 100644
+--- a/erts/emulator/beam/jit/beam_jit_common.cpp
++++ b/erts/emulator/beam/jit/beam_jit_common.cpp
+@@ -76,10 +76,47 @@ BeamAssemblerCommon::~BeamAssemblerCommon() {
+ }
+ 
+ void *BeamAssemblerCommon::getBaseAddress() {
++    if (emitted.released) {
++        return (void *)emitted.base_address;
++    }
++
+     ASSERT(code.has_base_address());
+     return (void *)code.base_address();
+ }
+ 
++uint64_t BeamAssemblerCommon::labelOffset(const Label &label) const {
++    if (emitted.released) {
++        ASSERT(label.id() < emitted.label_offsets.size());
++        ASSERT(emitted.label_offsets[label.id()] != UINT32_MAX);
++        return emitted.label_offsets[label.id()];
++    }
++
++    return code.label_offset_from_base(label);
++}
++
++void BeamAssemblerCommon::releaseCodeHolder() {
++    const auto entries = code.label_entries();
++
++    ASSERT(!emitted.released && code.has_base_address());
++
++    emitted.base_address = code.base_address();
++    emitted.code_size = code.code_size();
++    emitted.label_offsets.reserve(entries.size());
++
++    for (size_t id = 0; id < entries.size(); id++) {
++        if (entries[id].is_bound()) {
++            uint64_t offset = code.label_offset_from_base((uint32_t)id);
++            ASSERT(offset < UINT32_MAX);
++            emitted.label_offsets.push_back((uint32_t)offset);
++        } else {
++            emitted.label_offsets.push_back(UINT32_MAX);
++        }
++    }
++
++    emitted.released = true;
++    code.reset(ResetPolicy::kHard);
++}
++
+ size_t BeamAssemblerCommon::getOffset() {
+     return assembler.offset();
+ }
+@@ -141,7 +178,7 @@ void BeamAssemblerCommon::codegen(JitAllocator *allocator,
+ 
+ void *BeamAssemblerCommon::getCode(Label label) {
+     ASSERT(label.is_valid());
+-    return (char *)getBaseAddress() + code.label_offset_from_base(label);
++    return (char *)getBaseAddress() + labelOffset(label);
+ }
+ 
+ byte *BeamAssemblerCommon::getCode(char *labelName) {
+@@ -506,8 +543,8 @@ void *BeamModuleAssembler::register_metadata(const BeamCodeHeader *header) {
+         prepare_metadata(header);
+     }
+     return beamasm_metadata_insert(getAtom(mod),
+-                                   (ErtsCodePtr)code.base_address(),
+-                                   code.code_size(),
++                                   (ErtsCodePtr)getBaseAddress(),
++                                   getCodeSize(),
+                                    prepared_metadata);
+ #else
+     return NULL;
+@@ -537,7 +574,7 @@ unsigned BeamModuleAssembler::patchCatches(char *rw_base) {
+         catch_no = beam_catches_cons(handler, catch_no, nullptr);
+ 
+         /* Patch the `mov` instruction with the catch tag */
+-        auto offset = code.label_offset_from_base(patch.where);
++        auto offset = labelOffset(patch.where);
+         auto where = (int32_t *)&rw_base[offset + patch.ptr_offs];
+ 
+         ASSERT(INT_MAX == *where);
+@@ -557,7 +594,7 @@ void BeamModuleAssembler::patchImport(char *rw_base,
+                                       unsigned index,
+                                       const Export *import) {
+     for (const auto &patch : imports[index].patches) {
+-        auto offset = code.label_offset_from_base(patch.where);
++        auto offset = labelOffset(patch.where);
+         auto where = (Eterm *)&rw_base[offset + patch.ptr_offs];
+ 
+         ASSERT(LLONG_MAX == *where);
+@@ -569,7 +606,7 @@ void BeamModuleAssembler::patchLambda(char *rw_base,
+                                       unsigned index,
+                                       const ErlFunEntry *fe) {
+     for (const auto &patch : lambdas[index].patches) {
+-        auto offset = code.label_offset_from_base(patch.where);
++        auto offset = labelOffset(patch.where);
+         auto where = (Eterm *)&rw_base[offset + patch.ptr_offs];
+ 
+         ASSERT(LLONG_MAX == *where);
+diff --git a/erts/emulator/beam/jit/beam_jit_common.hpp b/erts/emulator/beam/jit/beam_jit_common.hpp
+index acc79a9bb3..2983f09a1c 100644
+--- a/erts/emulator/beam/jit/beam_jit_common.hpp
++++ b/erts/emulator/beam/jit/beam_jit_common.hpp
+@@ -131,6 +131,17 @@ protected:
+         }
+     }
+ 
++    /* Filled in by releaseCodeHolder(): what is still needed once the code
++     * has been emitted and the CodeHolder freed. */
++    struct {
++        bool released = false;
++        uint64_t base_address;
++        size_t code_size;
++        std::vector<uint32_t> label_offsets;
++    } emitted;
++
++    uint64_t labelOffset(const Label &label) const;
++
+     void *getCode(Label label);
+     byte *getCode(char *labelName);
+ 
+@@ -150,6 +161,10 @@ public:
+ 
+     void *getBaseAddress();
+     size_t getOffset();
++
++    /* Frees the CodeHolder and its buffers after codegen, keeping only the
++     * label offsets, base address and code size. */
++    void releaseCodeHolder();
+ };
+ 
+ struct BeamModuleAssemblerCommon {
+diff --git a/erts/emulator/beam/jit/beam_jit_main.cpp b/erts/emulator/beam/jit/beam_jit_main.cpp
+index 383d6fd9f5..c9fc29e2b3 100644
+--- a/erts/emulator/beam/jit/beam_jit_main.cpp
++++ b/erts/emulator/beam/jit/beam_jit_main.cpp
+@@ -639,6 +639,11 @@ extern "C"
+         ba->prepare_metadata(header);
+     }
+ 
++    void beamasm_release_codegen_state(void *instance) {
++        BeamModuleAssembler *ba = static_cast<BeamModuleAssembler *>(instance);
++        ba->releaseCodegenState();
++    }
++
+     void *beamasm_register_metadata(void *instance,
+                                     const BeamCodeHeader *header) {
+         BeamModuleAssembler *ba = static_cast<BeamModuleAssembler *>(instance);
+diff --git a/erts/emulator/beam/jit/x86/beam_asm.hpp b/erts/emulator/beam/jit/x86/beam_asm.hpp
+index 71e5fa32a2..e3fbdaaab5 100644
+--- a/erts/emulator/beam/jit/x86/beam_asm.hpp
++++ b/erts/emulator/beam/jit/x86/beam_asm.hpp
+@@ -1301,10 +1301,22 @@ public:
+                              int y_offset);
+ 
+     unsigned getCodeSize() {
++        if (emitted.released) {
++            return emitted.code_size;
++        }
++
+         ASSERT(code.has_base_address());
+         return code.code_size();
+     }
+ 
++    /* Called at the end of preparation: frees what codegen needed and
++     * finish_loading does not. */
++    void releaseCodegenState() {
++        LiteralMap().swap(literals);
++        std::vector<struct patch>().swap(strings);
++        releaseCodeHolder();
++    }
++
+     void copyCodeHeader(BeamCodeHeader *hdr);
+     BeamCodeHeader *getCodeHeader(void);
+     const ErtsCodeInfo *getOnLoad(void);

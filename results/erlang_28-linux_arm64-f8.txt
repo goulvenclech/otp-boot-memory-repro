@@ -1,0 +1,41 @@
+Unable to find image 'erlang:28' locally
+28: Pulling from library/erlang
+3c246d2192d3: Pulling fs layer
+c8f288bd8f52: Pulling fs layer
+06fbba9337aa: Pulling fs layer
+06fbba9337aa: Download complete
+c8f288bd8f52: Download complete
+75b7b8ba94a7: Download complete
+d715b9943693: Download complete
+3c246d2192d3: Download complete
+06fbba9337aa: Pull complete
+c8f288bd8f52: Pull complete
+3c246d2192d3: Pull complete
+Digest: sha256:51f71cd15efd1d7553f333312b9fb4b7d19bd64e2dcc5c8833a3cf65c79cb099
+Status: Image is up to date for erlang:28
+# aarch64 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41 otp=28.5.0.9 nproc=6
+n=2500 boot=big boot_s=1.6 booted modules=2722 rss_mb=345.1 peak_rss_mb=347.0 vm_total_mb=89.6 vm_code_mb=47.8 glibc_heap_mb=248.5 glibc_inuse_mb=14.2 glibc_free_mb=234.3 glibc_mmap_mb=6.2 arena_maps=27 arena_rss_mb=124.7
+n=2500 boot=big boot_s=1.6 trimmed modules=2722 rss_mb=181.7 peak_rss_mb=347.0 vm_total_mb=89.8 vm_code_mb=47.8 glibc_heap_mb=248.4 glibc_inuse_mb=14.2 glibc_free_mb=234.2 glibc_mmap_mb=6.2 arena_maps=27 arena_rss_mb=10.8
+n=2500 boot=big_c500 boot_s=1.6 booted modules=2722 rss_mb=215.5 peak_rss_mb=215.5 vm_total_mb=90.5 vm_code_mb=48.7 glibc_heap_mb=75.7 glibc_inuse_mb=14.2 glibc_free_mb=61.6 glibc_mmap_mb=6.2 arena_maps=24 arena_rss_mb=63.9
+n=2500 boot=big_c500 boot_s=1.6 trimmed modules=2722 rss_mb=169.0 peak_rss_mb=215.5 vm_total_mb=90.7 vm_code_mb=48.7 glibc_heap_mb=75.6 glibc_inuse_mb=14.2 glibc_free_mb=61.4 glibc_mmap_mb=6.2 arena_maps=24 arena_rss_mb=19.8
+n=5000 boot=big boot_s=2.0 booted modules=5222 rss_mb=632.9 peak_rss_mb=634.6 vm_total_mb=136.5 vm_code_mb=85.9 glibc_heap_mb=502.9 glibc_inuse_mb=23.3 glibc_free_mb=479.5 glibc_mmap_mb=6.2 arena_maps=27 arena_rss_mb=262.1
+n=5000 boot=big boot_s=2.0 trimmed modules=5222 rss_mb=301.9 peak_rss_mb=634.6 vm_total_mb=136.8 vm_code_mb=85.9 glibc_heap_mb=502.7 glibc_inuse_mb=23.3 glibc_free_mb=479.4 glibc_mmap_mb=6.2 arena_maps=27 arena_rss_mb=33.4
+n=5000 boot=big_c500 boot_s=1.9 booted modules=5222 rss_mb=350.0 peak_rss_mb=352.0 vm_total_mb=138.5 vm_code_mb=88.0 glibc_heap_mb=120.3 glibc_inuse_mb=23.4 glibc_free_mb=96.9 glibc_mmap_mb=6.2 arena_maps=23 arena_rss_mb=53.8
+n=5000 boot=big_c500 boot_s=1.9 trimmed modules=5222 rss_mb=268.6 peak_rss_mb=352.0 vm_total_mb=138.8 vm_code_mb=88.0 glibc_heap_mb=120.2 glibc_inuse_mb=23.4 glibc_free_mb=96.8 glibc_mmap_mb=6.2 arena_maps=23 arena_rss_mb=12.1
+n=10000 boot=big boot_s=2.7 booted modules=10222 rss_mb=1199.9 peak_rss_mb=1207.5 vm_total_mb=222.1 vm_code_mb=162.3 glibc_heap_mb=1008.9 glibc_inuse_mb=41.7 glibc_free_mb=967.1 glibc_mmap_mb=6.5 arena_maps=34 arena_rss_mb=576.8
+n=10000 boot=big boot_s=2.7 trimmed modules=10222 rss_mb=541.6 peak_rss_mb=1207.5 vm_total_mb=222.9 vm_code_mb=162.3 glibc_heap_mb=1008.7 glibc_inuse_mb=41.7 glibc_free_mb=967.0 glibc_mmap_mb=6.5 arena_maps=34 arena_rss_mb=70.1
+n=10000 boot=big_c500 boot_s=2.3 booted modules=10222 rss_mb=606.6 peak_rss_mb=614.6 vm_total_mb=226.6 vm_code_mb=166.6 glibc_heap_mb=207.0 glibc_inuse_mb=41.8 glibc_free_mb=165.2 glibc_mmap_mb=6.5 arena_maps=25 arena_rss_mb=199.0
+n=10000 boot=big_c500 boot_s=2.3 trimmed modules=10222 rss_mb=463.3 peak_rss_mb=614.6 vm_total_mb=227.4 vm_code_mb=166.6 glibc_heap_mb=206.9 glibc_inuse_mb=41.8 glibc_free_mb=165.1 glibc_mmap_mb=6.5 arena_maps=25 arena_rss_mb=68.7
+n=20000 boot=big boot_s=4.1 booted modules=20222 rss_mb=2318.2 peak_rss_mb=2335.4 vm_total_mb=408.1 vm_code_mb=313.1 glibc_heap_mb=1970.4 glibc_inuse_mb=79.3 glibc_free_mb=1891.1 glibc_mmap_mb=7.0 arena_maps=38 arena_rss_mb=800.4
+n=20000 boot=big boot_s=4.1 trimmed modules=20222 rss_mb=1029.9 peak_rss_mb=2335.4 vm_total_mb=409.1 vm_code_mb=313.1 glibc_heap_mb=1970.3 glibc_inuse_mb=79.3 glibc_free_mb=1891.0 glibc_mmap_mb=7.0 arena_maps=38 arena_rss_mb=113.9
+n=20000 boot=big_c500 boot_s=3.6 booted modules=20222 rss_mb=984.2 peak_rss_mb=1002.1 vm_total_mb=416.9 vm_code_mb=321.8 glibc_heap_mb=265.5 glibc_inuse_mb=80.1 glibc_free_mb=185.4 glibc_mmap_mb=6.2 arena_maps=24 arena_rss_mb=236.2
+n=20000 boot=big_c500 boot_s=3.6 trimmed modules=20222 rss_mb=836.7 peak_rss_mb=1002.1 vm_total_mb=417.7 vm_code_mb=321.8 glibc_heap_mb=265.4 glibc_inuse_mb=80.1 glibc_free_mb=185.3 glibc_mmap_mb=6.2 arena_maps=24 arena_rss_mb=101.1
+n=40000 boot=big boot_s=6.4 booted modules=40222 rss_mb=4382.8 peak_rss_mb=4406.8 vm_total_mb=782.8 vm_code_mb=616.6 glibc_heap_mb=3880.7 glibc_inuse_mb=154.5 glibc_free_mb=3726.2 glibc_mmap_mb=7.8 arena_maps=59 arena_rss_mb=1719.7
+n=40000 boot=big boot_s=6.4 trimmed modules=40222 rss_mb=1856.8 peak_rss_mb=4406.8 vm_total_mb=784.4 vm_code_mb=616.6 glibc_heap_mb=3880.6 glibc_inuse_mb=154.5 glibc_free_mb=3726.1 glibc_mmap_mb=7.8 arena_maps=59 arena_rss_mb=210.9
+n=40000 boot=big_c500 boot_s=6.4 booted modules=40222 rss_mb=1669.6 peak_rss_mb=1710.5 vm_total_mb=800.7 vm_code_mb=634.3 glibc_heap_mb=300.6 glibc_inuse_mb=155.9 glibc_free_mb=144.7 glibc_mmap_mb=6.5 arena_maps=26 arena_rss_mb=266.2
+n=40000 boot=big_c500 boot_s=6.4 trimmed modules=40222 rss_mb=1561.1 peak_rss_mb=1710.5 vm_total_mb=802.3 vm_code_mb=634.3 glibc_heap_mb=300.5 glibc_inuse_mb=155.9 glibc_free_mb=144.6 glibc_mmap_mb=6.5 arena_maps=26 arena_rss_mb=171.7
+stage n=2000 before_prepare modules=103 rss_mb=150.5 peak_rss_mb=165.2 vm_total_mb=45.7 vm_code_mb=4.8 glibc_heap_mb=11.5 glibc_inuse_mb=3.5 glibc_free_mb=8.0 glibc_mmap_mb=6.2 arena_maps=25 arena_rss_mb=6.6
+stage n=2000 prepared modules=106 rss_mb=335.1 peak_rss_mb=340.0 vm_total_mb=58.7 vm_code_mb=5.1 glibc_heap_mb=199.0 glibc_inuse_mb=196.8 glibc_free_mb=2.2 glibc_mmap_mb=6.2 arena_maps=26 arena_rss_mb=136.6
+stage n=2000 finished modules=2106 rss_mb=336.0 peak_rss_mb=344.4 vm_total_mb=72.2 vm_code_mb=34.5 glibc_heap_mb=199.0 glibc_inuse_mb=11.1 glibc_free_mb=187.9 glibc_mmap_mb=6.2 arena_maps=27 arena_rss_mb=136.6
+stage n=2000 finished_gc modules=2107 rss_mb=335.9 peak_rss_mb=344.4 vm_total_mb=70.5 vm_code_mb=35.5 glibc_heap_mb=199.0 glibc_inuse_mb=11.1 glibc_free_mb=187.9 glibc_mmap_mb=6.2 arena_maps=27 arena_rss_mb=136.6
+stage n=2000 trimmed modules=2107 rss_mb=216.1 peak_rss_mb=344.4 vm_total_mb=70.4 vm_code_mb=35.5 glibc_heap_mb=198.9 glibc_inuse_mb=11.1 glibc_free_mb=187.8 glibc_mmap_mb=6.2 arena_maps=27 arena_rss_mb=22.4

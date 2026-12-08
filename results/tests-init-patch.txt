@@ -1,0 +1,10 @@
+== otp-patch
+Testing make_test_dir.kernel_test.init_SUITE: Starting test, 22 test cases
+Testing make_test_dir.kernel_test.init_SUITE: *** SKIPPED test case 3 of 22 ***
+Testing make_test_dir.kernel_test.init_SUITE: TEST COMPLETE, 21 ok, 0 failed, 1 skipped of 22 test cases
+=cases         22	=case          init_SUITE:init_per_suite
+=result        skipped: "Test case only partially run since it is run in a clearcase view or in a source tree. Need an installed system to complete this test."	=case          init_SUITE:many_restarts
+== otp-master
+Test run failed!
+
+[exited with code 0]
