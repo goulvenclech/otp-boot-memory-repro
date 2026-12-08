@@ -1,0 +1,53 @@
+# mode=rerun otp=30.0-rc0 aarch64 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41
+/work/pool-mix10: 10000 files, mean 4124 bytes
+/tmp/rm/big_b2000.boot: 29 primLoads
+/tmp/rm/big_b4000.boot: 16 primLoads
+/tmp/rm/big_b8000.boot: 10 primLoads
+q3 rel=rm boot=big boot_s=3.1 booted modules=10225 rss_mb=1200.6 peak_rss_mb=1204.9 vm_total_mb=227.2 vm_code_mb=169.9 glibc_heap_mb=1234.3 glibc_inuse_mb=42.0 glibc_free_mb=1192.2 glibc_mmap_mb=6.5 arena_maps=36 arena_rss_mb=565.
+q3 rel=rm boot=big_c500 boot_s=2.6 booted modules=10225 rss_mb=572.4 peak_rss_mb=574.8 vm_total_mb=227.2 vm_code_mb=169.9 glibc_heap_mb=194.9 glibc_inuse_mb=42.4 glibc_free_mb=152.5 glibc_mmap_mb=6.2 arena_maps=24 arena_rss_mb=165.6
+q3 rel=rm boot=big_b2000 boot_s=2.3 booted modules=10225 rss_mb=581.8 peak_rss_mb=584.5 vm_total_mb=227.1 vm_code_mb=169.9 glibc_heap_mb=200.9 glibc_inuse_mb=42.1 glibc_free_mb=158.9 glibc_mmap_mb=6.5 arena_maps=25 arena_rss_mb=173.6
+q3 rel=rm boot=big_b4000 boot_s=2.8 booted modules=10225 rss_mb=710.2 peak_rss_mb=712.8 vm_total_mb=227.1 vm_code_mb=169.9 glibc_heap_mb=350.8 glibc_inuse_mb=42.4 glibc_free_mb=308.4 glibc_mmap_mb=6.2 arena_maps=27 arena_rss_mb=280.3
+q3 rel=rm boot=big_b8000 boot_s=2.5 booted modules=10225 rss_mb=793.6 peak_rss_mb=794.6 vm_total_mb=227.1 vm_code_mb=169.9 glibc_heap_mb=450.4 glibc_inuse_mb=42.3 glibc_free_mb=408.1 glibc_mmap_mb=6.2 arena_maps=27 arena_rss_mb=342.3
+/tmp/r8/big.boot
+/tmp/r8/big_c2000.boot
+/tmp/r8/big_c50.boot
+/tmp/r8/big_c500.boot
+q3 rel=r8 S=1 boot=big boot_s=5.4 booted modules=20225 rss_mb=2259.2 peak_rss_mb=2263.6 vm_total_mb=412.6 vm_code_mb=326.6 glibc_heap_mb=2021.4 glibc_inuse_mb=77.8 glibc_free_mb=1943.6 glibc_mmap_mb=8.4 arena_maps=35 arena_rss_mb=1057
+q3 rel=r8 S=1796734494.137979084 boot=big_c50 boot_s=0.0 -d             don't write a crash dump for internally detected errors
+q3 rel=r8 S=1796734494.137979084 boot=big_c50 boot_s=0.0 -hmaxel bool   enable or disable error_logger report at max heap size (default true)
+q3 rel=r8 S=1796734494.137979084 boot=big_c50 boot_s=0.0 -W<i|w|e>      set error logger warnings mapping;
+q3 rel=r8 S=1796734494.137979084 boot=big_c50 boot_s=0.0                see error_logger documentation for details
+q3 rel=r8 S=1796734499.490385311 boot=big_c500 boot_s=0.0 -d             don't write a crash dump for internally detected errors
+q3 rel=r8 S=1796734499.490385311 boot=big_c500 boot_s=0.0 -hmaxel bool   enable or disable error_logger report at max heap size (default true)
+q3 rel=r8 S=1796734499.490385311 boot=big_c500 boot_s=0.0 -W<i|w|e>      set error logger warnings mapping;
+q3 rel=r8 S=1796734499.490385311 boot=big_c500 boot_s=0.0                see error_logger documentation for details
+q3 rel=r8 S=1796734499.501551634 boot=big_c2000 boot_s=0.0 -d             don't write a crash dump for internally detected errors
+q3 rel=r8 S=1796734499.501551634 boot=big_c2000 boot_s=0.0 -hmaxel bool   enable or disable error_logger report at max heap size (default true)
+q3 rel=r8 S=1796734499.501551634 boot=big_c2000 boot_s=0.0 -W<i|w|e>      set error logger warnings mapping;
+q3 rel=r8 S=1796734499.501551634 boot=big_c2000 boot_s=0.0                see error_logger documentation for details
+q3 rel=r8 S=2 boot=big boot_s=4.8 booted modules=20225 rss_mb=2302.8 peak_rss_mb=2316.4 vm_total_mb=413.1 vm_code_mb=326.6 glibc_heap_mb=2022.8 glibc_inuse_mb=79.0 glibc_free_mb=1943.8 glibc_mmap_mb=5.6 arena_maps=39 arena_rss_mb=1118
+q3 rel=r8 S=1796734499.519362925 boot=big_c50 boot_s=0.0 -d             don't write a crash dump for internally detected errors
+q3 rel=r8 S=1796734499.519362925 boot=big_c50 boot_s=0.0 -hmaxel bool   enable or disable error_logger report at max heap size (default true)
+q3 rel=r8 S=1796734499.519362925 boot=big_c50 boot_s=0.0 -W<i|w|e>      set error logger warnings mapping;
+q3 rel=r8 S=1796734499.519362925 boot=big_c50 boot_s=0.0                see error_logger documentation for details
+q3 rel=r8 S=1796734504.346301338 boot=big_c500 boot_s=0.0 -d             don't write a crash dump for internally detected errors
+q3 rel=r8 S=1796734504.346301338 boot=big_c500 boot_s=0.0 -hmaxel bool   enable or disable error_logger report at max heap size (default true)
+q3 rel=r8 S=1796734504.346301338 boot=big_c500 boot_s=0.0 -W<i|w|e>      set error logger warnings mapping;
+q3 rel=r8 S=1796734504.346301338 boot=big_c500 boot_s=0.0                see error_logger documentation for details
+q3 rel=r8 S=1796734504.358831963 boot=big_c2000 boot_s=0.0 -d             don't write a crash dump for internally detected errors
+q3 rel=r8 S=1796734504.358831963 boot=big_c2000 boot_s=0.0 -hmaxel bool   enable or disable error_logger report at max heap size (default true)
+q3 rel=r8 S=1796734504.358831963 boot=big_c2000 boot_s=0.0 -W<i|w|e>      set error logger warnings mapping;
+q3 rel=r8 S=1796734504.358831963 boot=big_c2000 boot_s=0.0                see error_logger documentation for details
+q3 rel=r8 S=4 boot=big boot_s=4.3 booted modules=20225 rss_mb=2311.0 peak_rss_mb=2329.2 vm_total_mb=414.0 vm_code_mb=326.6 glibc_heap_mb=2022.9 glibc_inuse_mb=78.9 glibc_free_mb=1944.0 glibc_mmap_mb=5.3 arena_maps=45 arena_rss_mb=1285
+q3 rel=r8 S=1796734504.380294475 boot=big_c50 boot_s=0.0 -d             don't write a crash dump for internally detected errors
+q3 rel=r8 S=1796734504.380294475 boot=big_c50 boot_s=0.0 -hmaxel bool   enable or disable error_logger report at max heap size (default true)
+q3 rel=r8 S=1796734504.380294475 boot=big_c50 boot_s=0.0 -W<i|w|e>      set error logger warnings mapping;
+q3 rel=r8 S=1796734504.380294475 boot=big_c50 boot_s=0.0                see error_logger documentation for details
+q3 rel=r8 S=1796734508.667063701 boot=big_c500 boot_s=0.0 -d             don't write a crash dump for internally detected errors
+q3 rel=r8 S=1796734508.667063701 boot=big_c500 boot_s=0.0 -hmaxel bool   enable or disable error_logger report at max heap size (default true)
+q3 rel=r8 S=1796734508.667063701 boot=big_c500 boot_s=0.0 -W<i|w|e>      set error logger warnings mapping;
+q3 rel=r8 S=1796734508.667063701 boot=big_c500 boot_s=0.0                see error_logger documentation for details
+q3 rel=r8 S=1796734508.675982306 boot=big_c2000 boot_s=0.0 -d             don't write a crash dump for internally detected errors
+q3 rel=r8 S=1796734508.675982306 boot=big_c2000 boot_s=0.0 -hmaxel bool   enable or disable error_logger report at max heap size (default true)
+q3 rel=r8 S=1796734508.675982306 boot=big_c2000 boot_s=0.0 -W<i|w|e>      set error logger warnings mapping;
+q3 rel=r8 S=1796734508.675982306 boot=big_c2000 boot_s=0.0                see error_logger documentation for details

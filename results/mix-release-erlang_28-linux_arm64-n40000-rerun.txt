@@ -1,0 +1,8 @@
+# aarch64 otp=28.5.0.9 elixir=1.22.0-dev nproc=6
+N=40000 compile_s=19
+N=40000 mix=off primLoads=9 largest=40001
+N=40000 mix=off rep=1 boot_s=9.1 rss_mb=4465 peak_mb=4566
+N=40000 mix=off rep=2 boot_s=9.0 rss_mb=4329 peak_mb=4453
+N=40000 mix=on primLoads=89 largest=500
+N=40000 mix=on rep=1 boot_s=8.4 rss_mb=1780 peak_mb=1843
+N=40000 mix=on rep=2 boot_s=6.7 rss_mb=1761 peak_mb=1825

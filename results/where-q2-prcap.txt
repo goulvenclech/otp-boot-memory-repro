@@ -1,0 +1,65 @@
+# otp-prcap otp=30.0-rc0 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41
+--- rep=1 multi.boot, no -pa:
+Runtime terminating during boot ({load_failed,[auth,application_starter,data_publisher,disk_log,disk_log_1,disk_log_server,disk_log_sup,dist_ac,erl_boot_server,erl_distribution,erl_compile_server,dist
+boot_s=.246942732
+--- rep=1 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=908.3 peak_rss_mb=913.3 vm_total_mb=424.4 vm_code_mb=322.3 glibc_heap_mb=180.1 glibc_inuse_mb=80.2 glibc_free_mb=99.8 glibc_mmap_mb=6.2 arena_maps=26 arena_rss_mb=166.1
+boot_s=8.490461304
+--- rep=2 multi.boot, no -pa:
+Runtime terminating during boot ({load_failed,[auth,disk_log,data_publisher,application_starter,disk_log_sup,disk_log_1,disk_log_server,dist_ac,dist_util,erl_boot_server,erl_ddll,erl_epmd,erl_compile_
+boot_s=.248080547
+--- rep=2 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=894.0 peak_rss_mb=898.0 vm_total_mb=424.5 vm_code_mb=322.3 glibc_heap_mb=172.1 glibc_inuse_mb=80.2 glibc_free_mb=91.8 glibc_mmap_mb=6.2 arena_maps=25 arena_rss_mb=155.1
+boot_s=7.213525774
+# otp-pr otp=30.0-rc0 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41
+--- rep=1 multi.boot, no -pa:
+Runtime terminating during boot ({load_failed,[m_19500,m_19499,m_19498,m_19496,m_19497,m_19495,m_19494,m_19493,m_19491,m_19492,m_19489,m_19490,m_19488,m_19487,m_19486,m_19484,m_19485,m_19482,m_19483,m
+boot_s=.592417640
+--- rep=1 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=2158.5 peak_rss_mb=2193.9 vm_total_mb=414.8 vm_code_mb=322.3 glibc_heap_mb=1904.8 glibc_inuse_mb=79.5 glibc_free_mb=1825.3 glibc_mmap_mb=7.0 arena_maps=49 arena_rss_mb=1235
+boot_s=11.600682847
+--- rep=2 multi.boot, no -pa:
+Runtime terminating during boot ({load_failed,[m_19498,m_19500,m_19499,m_19497,m_19496,m_19495,m_19494,m_19488,m_19493,m_19492,m_19491,m_19490,m_19489,m_19487,m_19484,m_19486,m_19485,m_19483,m_19481,m
+boot_s=.467358399
+--- rep=2 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=2180.6 peak_rss_mb=2213.6 vm_total_mb=414.9 vm_code_mb=322.3 glibc_heap_mb=1904.3 glibc_inuse_mb=79.5 glibc_free_mb=1824.8 glibc_mmap_mb=7.0 arena_maps=48 arena_rss_mb=1244
+boot_s=7.744947315
+# otp-master otp=30.0-rc0 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41
+--- rep=1 multi.boot, no -pa:
+booted modules=20225 rss_mb=955.9 peak_rss_mb=964.8 vm_total_mb=418.8 vm_code_mb=326.6 glibc_heap_mb=213.7 glibc_inuse_mb=79.4 glibc_free_mb=134.2 glibc_mmap_mb=7.0 arena_maps=25 arena_rss_mb=193.1
+boot_s=6.393097497
+--- rep=1 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=924.6 peak_rss_mb=934.5 vm_total_mb=428.8 vm_code_mb=326.6 glibc_heap_mb=199.3 glibc_inuse_mb=79.3 glibc_free_mb=120.0 glibc_mmap_mb=7.2 arena_maps=25 arena_rss_mb=155.5
+boot_s=7.758623797
+--- rep=2 multi.boot, no -pa:
+booted modules=20225 rss_mb=968.8 peak_rss_mb=971.6 vm_total_mb=418.8 vm_code_mb=326.6 glibc_heap_mb=223.1 glibc_inuse_mb=79.4 glibc_free_mb=143.7 glibc_mmap_mb=7.0 arena_maps=26 arena_rss_mb=206.4
+boot_s=7.407050770
+--- rep=2 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=915.7 peak_rss_mb=923.7 vm_total_mb=428.8 vm_code_mb=326.6 glibc_heap_mb=187.3 glibc_inuse_mb=79.5 glibc_free_mb=107.9 glibc_mmap_mb=7.0 arena_maps=25 arena_rss_mb=187.0
+boot_s=8.210647936
+# otp-prcap otp=30.0-rc0 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41
+--- rep=1 multi.boot, no -pa:
+Runtime terminating during boot ({load_failed,[auth,application_starter,disk_log_1,data_publisher,disk_log,disk_log_server,disk_log_sup,dist_ac,erl_ddll,erl_boot_server,dist_util,erl_compile_server,er
+boot_s=.214329422
+--- rep=1 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=905.7 peak_rss_mb=910.2 vm_total_mb=424.4 vm_code_mb=322.3 glibc_heap_mb=183.9 glibc_inuse_mb=80.3 glibc_free_mb=103.6 glibc_mmap_mb=6.2 arena_maps=26 arena_rss_mb=176.8
+boot_s=8.611826056
+--- rep=2 multi.boot, no -pa:
+Runtime terminating during boot ({load_failed,[application_starter,data_publisher,auth,disk_log,disk_log_1,erl_ddll,disk_log_server,dist_ac,disk_log_sup,dist_util,erl_boot_server,erl_compile_server,er
+boot_s=.349562657
+--- rep=2 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=892.4 peak_rss_mb=897.4 vm_total_mb=424.4 vm_code_mb=322.3 glibc_heap_mb=165.3 glibc_inuse_mb=80.3 glibc_free_mb=85.0 glibc_mmap_mb=6.2 arena_maps=25 arena_rss_mb=150.2
+boot_s=6.874438125
+# otp-pr otp=30.0-rc0 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41
+--- rep=1 multi.boot, no -pa:
+Runtime terminating during boot ({load_failed,[m_19499,m_19498,m_19500,m_19497,m_19496,m_19495,m_19490,m_19489,m_19488,m_19494,m_19492,m_19493,m_19491,m_19487,m_19486,m_19478,m_19485,m_19484,m_19480,m
+boot_s=.396651295
+--- rep=1 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=2139.4 peak_rss_mb=2183.3 vm_total_mb=414.9 vm_code_mb=322.3 glibc_heap_mb=1904.6 glibc_inuse_mb=79.5 glibc_free_mb=1825.2 glibc_mmap_mb=7.0 arena_maps=49 arena_rss_mb=1231
+boot_s=7.285957613
+--- rep=2 multi.boot, no -pa:
+Runtime terminating during boot ({load_failed,[m_19500,m_19498,m_19497,m_19499,m_19494,m_19496,m_19495,m_19493,m_19492,m_19491,m_19490,m_19489,m_19488,m_19487,m_19484,m_19486,m_19485,m_19483,m_19482,m
+boot_s=.452610475
+--- rep=2 multi.boot, -pa for every ebin:
+booted modules=20225 rss_mb=2127.6 peak_rss_mb=2177.7 vm_total_mb=414.9 vm_code_mb=322.3 glibc_heap_mb=1904.3 glibc_inuse_mb=79.5 glibc_free_mb=1824.8 glibc_mmap_mb=7.0 arena_maps=47 arena_rss_mb=1175
+boot_s=6.514695553

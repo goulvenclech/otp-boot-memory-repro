@@ -1,0 +1,10 @@
+# mode=patch otp=30.0-rc0 aarch64 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41
+/work/pool-f2: 20000 files, mean 1453 bytes
+/work/pool-f8: 40000 files, mean 4092 bytes
+/work/pool-f32: 10000 files, mean 14818 bytes
+/work/pool-mix: 10004 files, mean 4123 bytes
+Runtime terminating during boot ({{case_clause,{error,enoent}},[{bigrel,hardlink,2,[{file,"/repro/bigrel.erl"},{line,38}]},{bigrel,'-release/1-lc$^1/1-1-',3,[{file,"/repro/bigrel.erl"},{line,22}]},{bigrel,release,1,[{file,"/repro/bigrel.erl"},{line,22}]},{init,start_it,1,[]},{init,start_em,1,[]},{init,do_boot,3,[]}]})
+
+Crash dump is being written to: erl_crash.dump...done
+q3 rel=rl boot=big init=500 boot_s=7.7 booted modules=10225 rss_mb=1553.6 peak_rss_mb=1558.1 vm_total_mb=663.9 vm_code_mb=583.7 glibc_heap_mb=419.2 glibc_inuse_mb=143.6 glibc_free_mb=275.6 glibc_mmap_mb=6.2 arena_maps=28 arena_rss_mb=322.2
+q3 rel=r8 boot=big init=500 boot_s=5.7 booted modules=20225 rss_mb=983.5 peak_rss_mb=996.0 vm_total_mb=414.6 vm_code_mb=326.5 glibc_heap_mb=228.0 glibc_inuse_mb=79.4 glibc_free_mb=148.6 glibc_mmap_mb=7.0 arena_maps=25 arena_rss_mb=210.4

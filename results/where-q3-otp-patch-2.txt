@@ -1,0 +1,8 @@
+# mode=patch otp=30.0-rc0 aarch64 ldd (Debian GLIBC 2.41-12+deb13u5) 2.41
+/work/pool-f2: 20000 files, mean 1453 bytes
+/work/pool-f8: 40000 files, mean 4092 bytes
+/work/pool-f32: 10000 files, mean 14818 bytes
+/work/pool-mix10: 10000 files, mean 4124 bytes
+q3 rel=rl boot=big init=500 boot_s=5.7 booted modules=10225 rss_mb=1523.7 peak_rss_mb=1529.6 vm_total_mb=664.0 vm_code_mb=583.7 glibc_heap_mb=378.0 glibc_inuse_mb=143.3 glibc_free_mb=234.7 glibc_mmap_mb=6.5 arena_maps=28 arena_rss_mb=287.9
+q3 rel=rm boot=big init=500 boot_s=2.5 booted modules=10225 rss_mb=607.9 peak_rss_mb=611.5 vm_total_mb=226.5 vm_code_mb=169.2 glibc_heap_mb=220.3 glibc_inuse_mb=42.1 glibc_free_mb=178.2 glibc_mmap_mb=6.5 arena_maps=25 arena_rss_mb=184.7
+q3 rel=r8 boot=big init=500 boot_s=4.7 booted modules=20225 rss_mb=985.0 peak_rss_mb=991.1 vm_total_mb=414.6 vm_code_mb=326.5 glibc_heap_mb=228.0 glibc_inuse_mb=79.5 glibc_free_mb=148.5 glibc_mmap_mb=7.0 arena_maps=25 arena_rss_mb=186.3
